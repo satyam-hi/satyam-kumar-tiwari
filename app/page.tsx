@@ -473,7 +473,7 @@ export default function Home() {
       </main>
 
       <footer className="border-line text-muted border-t py-8 text-center text-sm">
-        &copy; {PROFILE.year} {PROFILE.name}. Built with Next.js and Tailwind CSS.
+        &copy; {PROFILE.year} {PROFILE.name}. All rights reserved.
       </footer>
     </div>
   );
