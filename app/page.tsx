@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "700", "800"] });
@@ -19,7 +20,7 @@ const PROFILE = {
   phones: ["+91 9584858545", "+91 8319445102"],
   resume: "/Satyam_Kumar_Tiwari_Resume.pdf", // put the PDF inside the /public folder
   github: "https://github.com/satyam-hi", // e.g. "https://github.com/yourname"  (leave empty to hide)
-  linkedin: "https://www.linkedin.com/in/satyam-kumar-tiwari-a15512253", // e.g. "https://linkedin.com/in/yourname" (leave empty to hide)
+  linkedin: "https://www.linkedin.com/in/satyam-kumar-tiwari-a15512253/", // e.g. "https://linkedin.com/in/yourname" (leave empty to hide)
 };
 
 const STATS = [
@@ -140,7 +141,7 @@ html{scroll-behavior:smooth}
 const focus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
 
-function SectionTitle({ id, title, intro }) {
+function SectionTitle({ id, title, intro }: { id: string; title: string; intro?: string }) {
   return (
     <div className="max-w-2xl">
       <h2
@@ -154,7 +155,7 @@ function SectionTitle({ id, title, intro }) {
   );
 }
 
-function Chip({ children }) {
+function Chip({ children }: { children: ReactNode }) {
   return (
     <li className="bg-soft text-ink rounded-md px-2.5 py-1 text-sm font-medium">{children}</li>
   );
@@ -472,7 +473,7 @@ export default function Home() {
       </main>
 
       <footer className="border-line text-muted border-t py-8 text-center text-sm">
-        &copy; {PROFILE.year} {PROFILE.name}.
+        &copy; {PROFILE.year} {PROFILE.name}. Built with Next.js and Tailwind CSS.
       </footer>
     </div>
   );
